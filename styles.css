@@ -1,0 +1,32 @@
+body {
+    background: #f4f6f9;
+}
+
+.form-container {
+    padding: 20px;
+}
+
+.card-scroll {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.card-scroll .card {
+    min-width: 320px;
+    scroll-snap-align: start;
+}
+
+/* Mobile First */
+@media (max-width: 768px) {
+    .card-scroll {
+        flex-direction: column;
+        overflow-x: hidden;
+    }
+}
+
+.error {
+    color: red;
+    font-size: 13px;
+}

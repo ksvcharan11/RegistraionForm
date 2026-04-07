@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<div class="container form-container">
+  <h2 class="text-center mb-4">Registration Form</h2>
+
+  <form id="registrationForm">
+    <div class="card-scroll">
+
+      <!-- Personal Info -->
+      <div class="card p-3 shadow">
+        <h5>Personal Info</h5>
+
+        <label>Name</label>
+        <input type="text" id="name" class="form-control">
+        <div class="error" id="nameError"></div>
+
+        <label>Email</label>
+        <input type="email" id="email" class="form-control">
+        <div class="error" id="emailError"></div>
+
+        <label>Phone</label>
+        <input type="text" id="phone" class="form-control">
+        <div class="error" id="phoneError"></div>
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob" class="form-control">
+        <div class="error" id="dobError"></div>
+      </div>
+
+      <!-- Account Info -->
+      <div class="card p-3 shadow">
+        <h5>Account Info</h5>
+
+        <label>Password</label>
+        <input type="password" id="password" class="form-control">
+        <div class="error" id="passwordError"></div>
+
+        <label>Confirm Password</label>
+        <input type="password" id="confirmPassword" class="form-control">
+        <div class="error" id="confirmPasswordError"></div>
+
+        <label>Username</label>
+        <input type="text" id="username" class="form-control">
+        <div class="error" id="usernameError"></div>
+      </div>
+
+      <!-- Address -->
+      <div class="card p-3 shadow">
+        <h5>Address</h5>
+
+        <label>City</label>
+        <input type="text" id="city" class="form-control">
+        <div class="error" id="cityError"></div>
+
+        <label>Pincode</label>
+        <input type="text" id="pincode" class="form-control">
+        <div class="error" id="pincodeError"></div>
+
+        <label>State</label>
+        <input type="text" id="state" class="form-control">
+        <div class="error" id="stateError"></div>
+      </div>
+
+      <!-- Additional Info -->
+      <div class="card p-3 shadow">
+        <h5>Additional Info</h5>
+
+        <label>Gender</label>
+        <select id="gender" class="form-control">
+          <option value="">Select</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+        <div class="error" id="genderError"></div>
+
+        <label>Skills</label>
+        <input type="text" id="skills" class="form-control">
+        <div class="error" id="skillsError"></div>
+
+        <label>Experience (Years)</label>
+        <input type="number" id="experience" class="form-control">
+        <div class="error" id="experienceError"></div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </div>
+  </form>
+</div>
+
+<script>
+// Elements
+const name = document.getElementById("name");
+const email = document.getElementById("email");
+const phone = document.getElementById("phone");
+const dob = document.getElementById("dob");
+const password = document.getElementById("password");
+const confirmPassword = document.getElementById("confirmPassword");
+const username = document.getElementById("username");
+const city = document.getElementById("city");
+const pincode = document.getElementById("pincode");
+const state = document.getElementById("state");
+const gender = document.getElementById("gender");
+const skills = document.getElementById("skills");
+const experience = document.getElementById("experience");
+
+// Errors
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+const phoneError = document.getElementById("phoneError");
+const dobError = document.getElementById("dobError");
+const passwordError = document.getElementById("passwordError");
+const confirmPasswordError = document.getElementById("confirmPasswordError");
+const usernameError = document.getElementById("usernameError");
+const cityError = document.getElementById("cityError");
+const pincodeError = document.getElementById("pincodeError");
+const stateError = document.getElementById("stateError");
+const genderError = document.getElementById("genderError");
+const skillsError = document.getElementById("skillsError");
+const experienceError = document.getElementById("experienceError");
+
+// Validation functions
+function validateName() {
+    if (name.value.trim() === "") {
+        nameError.innerText = "Name required";
+        return false;
+    } else { nameError.innerText = ""; return true; }
+}
+
+function validateEmail() {
+    let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!pattern.test(email.value.trim())) {
+        emailError.innerText = "Invalid email";
+        return false;
+    } else { emailError.innerText = ""; return true; }
+}
+
+function validatePhone() {
+    let pattern = /^[0-9]{10}$/;
+    if (!pattern.test(phone.value.trim())) {
+        phoneError.innerText = "Invalid phone";
+        return false;
+    } else { phoneError.innerText = ""; return true; }
+}
+
+function validateDOB() {
+    if (dob.value === "") {
+        dobError.innerText = "Select DOB";
+        return false;
+    } else { dobError.innerText = ""; return true; }
+}
+
+function validatePassword() {
+    if (password.value.length < 6) {
+        passwordError.innerText = "Min 6 chars";
+        return false;
+    } else { passwordError.innerText = ""; return true; }
+}
+
+function validateConfirm() {
+    if (password.value !== confirmPassword.value) {
+        confirmPasswordError.innerText = "Passwords do not match";
+        return false;
+    } else { confirmPasswordError.innerText = ""; return true; }
+}
+
+function validateUsername() {
+    if (username.value.trim() === "") {
+        usernameError.innerText = "Username required";
+        return false;
+    } else { usernameError.innerText = ""; return true; }
+}
+
+function validateCity() {
+    if (city.value.trim() === "") {
+        cityError.innerText = "City required";
+        return false;
+    } else { cityError.innerText = ""; return true; }
+}
+
+function validatePin() {
+    let pattern = /^[0-9]{6}$/;
+    if (!pattern.test(pincode.value.trim())) {
+        pincodeError.innerText = "Invalid pin";
+        return false;
+    } else { pincodeError.innerText = ""; return true; }
+}
+
+function validateState() {
+    if (state.value.trim() === "") {
+        stateError.innerText = "State required";
+        return false;
+    } else { stateError.innerText = ""; return true; }
+}
+
+function validateGender() {
+    if (gender.value === "") {
+        genderError.innerText = "Select gender";
+        return false;
+    } else { genderError.innerText = ""; return true; }
+}
+
+function validateSkills() {
+    if (skills.value.trim() === "") {
+        skillsError.innerText = "Enter skills";
+        return false;
+    } else { skillsError.innerText = ""; return true; }
+}
+
+function validateExp() {
+    if (experience.value === "" || experience.value < 0) {
+        experienceError.innerText = "Enter valid experience";
+        return false;
+    } else { experienceError.innerText = ""; return true; }
+}
+
+// Real-time validation
+name.oninput = validateName;
+email.oninput = validateEmail;
+phone.oninput = validatePhone;
+dob.oninput = validateDOB;
+password.oninput = validatePassword;
+confirmPassword.oninput = validateConfirm;
+username.oninput = validateUsername;
+city.oninput = validateCity;
+pincode.oninput = validatePin;
+state.oninput = validateState;
+gender.onchange = validateGender;
+skills.oninput = validateSkills;
+experience.oninput = validateExp;
+
+// Submit
+document.getElementById("registrationForm").onsubmit = function(e) {
+    e.preventDefault();
+
+    let valid = validateName() && validateEmail() && validatePhone() &&
+                validateDOB() && validatePassword() && validateConfirm() &&
+                validateUsername() && validateCity() && validatePin() &&
+                validateState() && validateGender() &&
+                validateSkills() && validateExp();
+
+    if (valid) {
+        alert("Form Submitted Successfully");
+    }
+};
+</script>
+
+</body>
+</html>
